@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หมวดคอมพิวเตอร์</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #1a237e, #3949ab);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .book-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .book-price {
+      color: #303f9f;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #303f9f;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html">หน้าแรก</a>
+  <a href="category.html">หมวดหมู่</a>
+  <a href="cart.html">ตะกร้าสินค้า</a>
+</div>
+
+<h1>💻 หมวดคอมพิวเตอร์</h1>
+
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\81.jfif">
+    <div class="book-title">HTML & CSS เบื้องต้น</div>
+    <div class="book-price">฿299</div>
+    <button onclick="addToCart('HTML & CSS เบื้องต้น', 299)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\82.jfif">
+    <div class="book-title">JavaScript สำหรับมือใหม่</div>
+    <div class="book-price">฿349</div>
+    <button onclick="addToCart('JavaScript สำหรับมือใหม่', 349)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\83.jfif">
+    <div class="book-title">พื้นฐานโปรแกรมมิ่ง</div>
+    <div class="book-price">฿320</div>
+    <button onclick="addToCart('พื้นฐานโปรแกรมมิ่ง', 320)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\84.jfif">
+    <div class="book-title">คอมพิวเตอร์พื้นฐานโปรแกรมเข้าใจง่าย</div>
+    <div class="book-price">฿240</div>
+    <button onclick="addToCart('คอมพิวเตอร์พื้นฐานโปรแกรมเข้าใจง่าย', 240)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\85.jfif">
+    <div class="book-title">การใช้งาน Micrrosoft Word / Excel</div>
+    <div class="book-price">฿280</div>
+    <button onclick="addToCart('การใช้งาน Micrrosoft Word / Excel', 280)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\86.jfif">
+    <div class="book-title">ระบบคอมพิวเตอร์และฮาร์ดแวร์</div>
+    <div class="book-price">฿330</div>
+    <button onclick="addToCart('ระบบคอมพิวเตอร์และฮาร์ดแวร์', 330)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\87.jfif">
+    <div class="book-title">ความรู้ดิจิทัลและเทคโนโลยีสารสนเทศ</div>
+    <div class="book-price">฿290</div>
+    <button onclick="addToCart('ความรู้ดิจิทัลและเทคโนโลยีสารสนเทศ', 290)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\88.jfif">
+    <div class="book-title">คอมพิวเตอร์กราฟิกเบื้องต้น</div>
+    <div class="book-price">฿300</div>
+    <button onclick="addToCart('คอมพิวเตอร์กราฟิกเบื้องต้น', 300)">เพิ่มลงตะกร้า</button>
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\89.jfif">
+    <div class="book-title">ออกแบบเว็บไซต์ด้วย Visual Studio Codr</div>
+    <div class="book-price">฿380</div>
+    <button onclick="addToCart('ออกแบบเว็บไซต์ด้วย Visual Studio Codr', 380)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+<a href="cart.html">🛒 ไปที่ตะกร้า</a>
+
+<script>
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มสินค้าแล้ว");
+}
+
+</script>
+
+
+
+</body>
+</html>

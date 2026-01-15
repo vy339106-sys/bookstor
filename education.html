@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หมวดการศึกษา</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    /* แถบเมนู */
+    .navbar {
+      background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    /* กล่องหนังสือ */
+    .book-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .book-price {
+      color: #1e88e5;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .book-card button {
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .book-card button:hover {
+      background-color: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- เมนู -->
+  <div class="navbar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="category.html">หมวดหมู่</a>
+    <a href="cart.html">ตะกร้าสินค้า</a>
+  </div>
+
+  <h1>📚 หมวดการศึกษา</h1>
+
+  <!-- รายการหนังสือ -->
+  <div class="book-container">
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\111.jfif" alt="หนังสือเรียน">
+      <div class="book-title">คณิตศาสตร์พื้นฐาน</div>
+      <div class="book-price">฿180</div>
+      <button onclick="addToCart('คณิตศาสตร์พื้นฐาน', 180)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\112.jfif " alt="หนังสือเรียน">
+      <div class="book-title">ภาษาอังกฤษเพื่อการสื่อสาร</div>
+      <div class="book-price">฿220</div>
+      <button onclick="addToCart('ภาษาอังกฤษเพื่อการสื่อสาร', 220)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\113.jfif" alt="หนังสือเรียน">
+      <div class="book-title">วิทยาศาสตร์รอบตัว</div>
+      <div class="book-price">฿200</div>
+      <button onclick="addToCart('วิทยาศาสตร์รอบตัว', 200)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\114.jfif" alt="หนังสือเรียน">
+      <div class="book-title">เตรียมสอบเข้ามหาวิทยาลัย</div>
+      <div class="book-price">฿299</div>
+     <button onclick="addToCart('เตรียมสอบเข้ามหาวิทยาลัย', 299)">เพิ่มลงตะกร้า</button>
+
+    </div>
+  <div class="book-card">
+      <img src=" c:\Users\ICT\Pictures\115.jfif" alt="หนังสือเรียน">
+      <div class="book-title">ภาษาไทยพื้นฐาน</div>
+      <div class="book-price">฿220</div>
+      <button onclick="addToCart('ภาษาไทยพื้นฐาน', 220)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src=" c:\Users\ICT\Pictures\116.jfif" alt="หนังสือเรียน">
+      <div class="book-title">หลักภาษาไทย</div>
+      <div class="book-price">฿240</div>
+      <button onclick="addToCart('หลักภาษาไทย', 240)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\117.jfif" alt="หนังสือเรียน">
+      <div class="book-title">สังคมศึกษา</div>
+      <div class="book-price">฿230</div>
+      <button onclick="addToCart('สังคมศึกษา', 230)">เพิ่มลงตะกร้า</button>
+
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\118.jfif" alt="หนังสือเรียน">
+      <div class="book-title">ประวัติศาสตร์ไทย</div>
+      <div class="book-price">฿260</div>
+      <button onclick="addToCart('ประวัติศาสตร์ไทย', 260)">เพิ่มลงตะกร้า</button>
+
+
+    </div>
+      <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\119.jfif" alt="หนังสือเรียน">
+      <div class="book-title">หน้าที่พลเมืองและศีลธรรม</div>
+      <div class="book-price">฿210</div>
+      <button onclick="addToCart('หน้าที่พลเมืองและศีลธรรม', 210)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\120.jfif" alt="หนังสือเรียน">
+      <div class="book-title">ภูมิศาสตร์โลก</div>
+      <div class="book-price">฿250</div>
+      <button onclick="addToCart('ภูมิศาสตร์โลก', 250)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\121.jfif" alt="หนังสือเรียน">
+      <div class="book-title">การงานอาชีพและเทคโนโลยี</div>
+      <div class="book-price">฿270</div>
+      <button onclick="addToCart('การงานอาชีพและเทคโนโลยี', 270)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\122.jfif" alt="หนังสือเรียน">
+      <div class="book-title">ทักษะชีวิตสำหรับเยาวชน</div>
+      <div class="book-price">฿200</div>
+      <button onclick="addToCart('ทักษะชีวิตสำหรับเยาวชน', 200)">เพิ่มลงตะกร้า</button>
+
+    </div>
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\123.jfif" alt="หนังสือเรียน">
+      <div class="book-title">สุขศึกษาและพละศึกษา</div>
+      <div class="book-price">฿230</div>
+      <button onclick="addToCart('สุขศึกษาและพละศึกษา', 230)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\124.jfif" alt="หนังสือเรียน">
+      <div class="book-title">การใช้เทคโนโลยีอย่างปลอดภัย</div>
+      <div class="book-price">฿280</div>
+     <button onclick="addToCart('การใช้เทคโนโลยีอย่างปลอดภัย', 280)">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Pictures\125.jfif" alt="หนังสือเรียน">
+      <div class="book-title">การคิดวิเคราะและการแก้ปัญหา</div>
+      <div class="book-price">฿270</div>
+      <button onclick="addToCart('การคิดวิเคราะและการแก้ปัญหา', 270)">เพิ่มลงตะกร้า</button>
+
+    </div>
+  </div>
+ <a href="cart.html">🛒 ไปที่ตะกร้า</a>
+
+<script>
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มสินค้าแล้ว");
+}
+
+</script>
+
+</body>
+</html>

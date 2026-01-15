@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หมวดการ์ตูน</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    /* แถบเมนู */
+    .navbar {
+      background: linear-gradient(90deg, #ff6f00, #ff8f00, #ffa726);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    /* กล่องหนังสือ */
+    .book-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .book-price {
+      color: #ef6c00;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .book-card button {
+      background-color: #ef6c00;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .book-card button:hover {
+      background-color: #e65100;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- เมนู -->
+  <div class="navbar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="category.html">หมวดหมู่</a>
+    <a href="cart.html">ตะกร้าสินค้า</a>
+  </div>
+
+  <h1>🎨 หมวดการ์ตูน</h1>
+
+  <!-- รายการการ์ตูน -->
+  <div class="book-container">
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\1.jpg" alt="การ์ตูน">
+      <div class="book-title">บลีช เทพมรณะ</div>
+      <div class="book-price">฿95</div>
+      <button onclick="addToCart('บลีช เทพมรณะ', 95)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\2.jpg" alt="การ์ตูน">
+      <div class="book-title">โตเกียวรีเวนเจอร์ส</div>
+      <div class="book-price">฿110</div>
+      <button onclick="addToCart('โตเกียวรีเวนเจอร์ส', 110)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\3.jpg" alt="การ์ตูน">
+      <div class="book-title">สแลมดังค์</div>
+      <div class="book-price">฿85</div>
+      <button onclick="addToCart('สแลมดังค์', 85)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\4.jpg" alt="การ์ตูน">
+      <div class="book-title">อนุยาฉะ เทพอสูรจิ้งจิกเงิน</div>
+      <div class="book-price">฿90</div>
+      <button onclick="addToCart('อนุยาฉะ เทพอสูรจิ้งจิกเงิน', 90)">เพิ่มลงตะกร้า</button>
+
+    </div>
+ <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\5.jpg" alt="การ์ตูน">
+      <div class="book-title">วันพีช</div>
+      <div class="book-price">฿95</div>
+      <button onclick="addToCart('วันพีช',95)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\6.jpg" alt="การ์ตูน">
+      <div class="book-title">ดาบพิฆาตอสูร</div>
+      <div class="book-price">฿90</div>
+      <button onclick="addToCart('ชื่อหนังสือ', ราคา)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\7.jpg" alt="การ์ตูน">
+      <div class="book-title">นารูโตะ</div>
+      <div class="book-price">฿85</div>
+      <button onclick="addToCart('นารูโตะ', 85)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\8.jpg" alt="การ์ตูน">
+      <div class="book-title">โดราเอม่อน</div>
+      <div class="book-price">฿80</div>
+      <button onclick="addToCart('โดราเอม่อน', 80)">เพิ่มลงตะกร้า</button>
+
+    </div>
+     <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\9.jpg" alt="การ์ตูน">
+      <div class="book-title">โจโจ้ ล่าข้ามศตวรรษ</div>
+      <div class="book-price">฿120</div>
+      <button onclick="addToCart('โจโจ้ ล่าข้ามศตวรรษ', 120)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\10.jpg" alt="การ์ตูน">
+      <div class="book-title">My Hero Academia</div>
+      <div class="book-price">฿95</div>
+      <button onclick="addToCart('My Hero Academia',120)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\11.jpg" alt="การ์ตูน">
+      <div class="book-title">Attack on Titan</div>
+      <div class="book-price">฿110</div>
+      <button onclick="addToCart('Attack on Titan', 110)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\12.jpg" alt="การ์ตูน">
+      <div class="book-title">แฟรี่เทล</div>
+      <div class="book-price">฿90</div>
+      <button onclick="addToCart('แฟรี่เทล', 90)">เพิ่มลงตะกร้า</button>
+
+    </div>
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\13.jpg" alt="การ์ตูน">
+      <div class="book-title">โคนัน ยอดนักสืบจิ๋ว</div>
+      <div class="book-price">฿90</div>
+      <button onclick="addToCart('โคนัน ยอดนักสืบจิ๋ว',90)">เพิ่มลงตะกร้า</button>
+
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\14.jpg" alt="การ์ตูน">
+      <div class="book-title">แบล็คโคลเวอร์</div>
+      <div class="book-price">฿95</div>
+      <button onclick="addToCart('แบล็คโคลเวอร์', 95)">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="book-card">
+      <img src="c:\Users\ICT\Downloads\15.jpg" alt="การ์ตูน">
+      <div class="book-title">ฮันเตอร์ x ฮันเตอร์</div>
+      <div class="book-price">฿100</div>
+      <button onclick="addToCart('ฮันเตอร์ x ฮันเตอร์', 100)">เพิ่มลงตะกร้า</button>
+
+    </div>
+  </div>
+  <a href="cart.html">🛒 ไปที่ตะกร้า</a>
+
+<script>
+cart.push({ name, price, qty: 1 });
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let item = cart.find(p => p.name === name);
+
+  if(item){
+    item.qty += 1;
+  }else{
+    cart.push({ name, price, qty: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มสินค้าแล้ว");
+}
+</script>
+
+</body>
+</html>

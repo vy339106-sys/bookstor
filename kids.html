@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หมวดเด็ก</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #ff4081, #ff80ab);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .book-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .book-price {
+      color: #e91e63;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html">หน้าแรก</a>
+  <a href="category.html">หมวดหมู่</a>
+  <a href="cart.html">ตะกร้าสินค้า</a>
+</div>
+
+<h1>🧸 หมวดเด็ก</h1>
+
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\210.jfif">
+    <div class="book-title">นิทานก่อนนอน</div>
+    <div class="book-price">฿120</div>
+    <button onclick="addToCart('นิทานก่อนนอน', 120)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\211.jfif">
+    <div class="book-title">นิทานอีสป</div>
+    <div class="book-price">฿150</div>
+   <button onclick="addToCart('นิทานอีสป', 150)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\222.jfif">
+    <div class="book-title">ชุดระบายสีเสริมพัฒนาการ</div>
+    <div class="book-price">฿99</div>
+   <button onclick="addToCart('ชุดระบายสีเสริมพัฒนาการ', 99)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\223.jfif">
+    <div class="book-title">ABC สนุกกับตัวอักษร</div>
+    <div class="book-price">฿180</div>
+    <button onclick="addToCart('ABC สนุกกับตัวอักษร', 180)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\224.jfif">
+    <div class="book-title">นิทานคุณธรรม สำหรับเด็ก</div>
+    <div class="book-price">฿160</div>
+   <button onclick="addToCart('นิทานคุณธรรม สำหรับเด็ก', 160)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\225.jfif">
+    <div class="book-title">ชุดนิทานสัตว์โลกน่ารู้</div>
+    <div class="book-price">฿250</div>
+    <button onclick="addToCart('ชุดนิทานสัตว์โลกน่ารู้', 250)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+<div class="book-container">
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\226.jfif">
+    <div class="book-title">หนังสือความรู้รอบตัวสำหรับเด็ก</div>
+    <div class="book-price">฿300</div>
+    <button onclick="addToCart('หนังสือความรู้รอบตัวสำหรับเด็ก', 300)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\227.jfif">
+    <div class="book-title">ผจญภัยในป่ามหัสจรรย์ของน้องเมฆ</div>
+    <div class="book-price">฿179</div>
+    <button onclick="addToCart('ผจญภัยในป่ามหัสจรรย์ของน้องเมฆ',179)">เพิ่มลงตะกร้า</button>
+
+  </div>
+
+  <div class="book-card">
+    <img src="c:\Users\ICT\Pictures\228.jfif">
+    <div class="book-title">นิทานเจ้าหญิงน้อย</div>
+    <div class="book-price">฿45</div>
+   <button onclick="addToCart('นิทานเจ้าหญิงน้อย', 45)">เพิ่มลงตะกร้า</button>
+
+  </div>
+</div>
+ <a href="cart.html">🛒 ไปที่ตะกร้า</a>
+
+<script>
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มสินค้าแล้ว");
+}
+
+</script>
+</body>
+</html>

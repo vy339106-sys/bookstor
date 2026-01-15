@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ตะกร้าสินค้า & ติดต่อเรา</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background: #f4f4f4; padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 400px; width: 100%; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .user-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: #666; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .product-card { text-align: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .address-box { margin: 20px 0; }
+        textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+        .total { font-size: 1.5rem; font-weight: bold; text-align: center; margin: 15px 0; color: #e67e22; }
+        .btn-order { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 1.1rem; cursor: pointer; font-weight: bold; }
+        
+        /* ส่วนติดต่อเรา */
+        .contact-info { margin-top: 25px; padding-top: 20px; border-top: 1px dashed #ccc; font-size: 0.9rem; color: #444; }
+        .contact-item { display: flex; align-items: center; margin-bottom: 8px; text-decoration: none; color: #444; }
+        .contact-item span { margin-right: 10px; }
+        .logout-link { color: #ff4d4d; cursor: pointer; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="user-header">
+        <span>👤 คุณ: <strong id="display-user">...</strong></span>
+        <span class="logout-link" onclick="logout()">ออกจากระบบ</span>
+    </div>
+
+    <div class="product-card">
+        <h3>🛒 รายการสั่งซื้อ</h3>
+        <p><strong>kkjlhkj</strong></p>
+        <p>ราคา 95 บาท x 2 ชิ้น</p>
+    </div>
+
+    <div class="address-box">
+        <label>🏠 <strong>ที่อยู่จัดส่ง:</strong></label>
+        <textarea id="addr" rows="3" placeholder="ชื่อ-นามสกุล, เบอร์โทร และที่อยู่..."></textarea>
+    </div>
+
+    <div class="total">รวมทั้งสิ้น: 190 บาท</div>
+
+    <button class="btn-order" onclick="submitOrder()">ยืนยันการสั่งซื้อ</button>
+
+    <div class="contact-info">
+        <p style="font-weight: bold; margin-bottom: 10px;">📞 ติดต่อเจ้าหน้าที่:</p>
+        <a href="tel:0812345678" class="contact-item"><span>📱</span> โทร: 081-XXX-XXXX</a>
+        <a href="https://line.me" class="contact-item"><span>💬</span> Line: @yourstore</a>
+        <div class="contact-item"><span>⏰</span> เวลาทำการ: 09:00 - 18:00 น.</div>
+    </div>
+</div>
+
+<script>
+    // เช็ค Login
+    const user = localStorage.getItem("username");
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById('display-user').innerText = user;
+    }
+
+    function submitOrder() {
+        const addr = document.getElementById('addr').value;
+        if (!addr) {
+            alert("กรุณากรอกที่อยู่ก่อนสั่งซื้อนะคะ");
+            return;
+        }
+        alert("คำสั่งซื้อของคุุณ " + user + " ส่งเรียบร้อยแล้วค่ะ!");
+    }
+
+    function logout() {
+        localStorage.removeItem("username");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

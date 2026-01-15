@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เข้าสู่ระบบ | BOOKSHOP</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f5f6fa;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box {
+      max-width: 380px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1f2a44;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box label {
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #1f2a44;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-box button:hover {
+      opacity: 0.9;
+    }
+
+    .terms {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .switch span {
+      color: #1f2a44;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <h2 id="title">เข้าสู่ระบบ</h2>
+
+  <!-- สมัครใช้งาน -->
+  <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+
+  <input type="email" id="email" placeholder="อีเมล" class="hidden">
+
+  <input type="password" id="password" placeholder="รหัสผ่าน">
+
+  <input type="password" id="confirmPassword" placeholder="ยืนยันรหัสผ่าน" class="hidden">
+
+  <div class="terms hidden" id="terms">
+    <label>
+    <input type="checkbox" id="agree">
+    ยอมรับเงื่อนไขการใช้งาน
+    </label>
+  </div>
+
+  <button onclick="submitForm()" id="btn">เข้าสู่ระบบ</button>
+
+  <div class="switch" id="switchText">
+    ยังไม่มีบัญชี?
+    <span onclick="switchMode()">สมัครใช้งาน</span>
+  </div>
+</div>
+
+<script>
+  let isLogin = true;
+
+  function switchMode() {
+    isLogin = !isLogin;
+
+    document.getElementById("title").innerText =
+      isLogin ? "เข้าสู่ระบบ" : "สมัครใช้งาน";
+
+    document.getElementById("btn").innerText =
+      isLogin ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+
+    document.getElementById("email").classList.toggle("hidden");
+    document.getElementById("confirmPassword").classList.toggle("hidden");
+    document.getElementById("terms").classList.toggle("hidden");
+
+    document.getElementById("switchText").innerHTML = isLogin
+      ? 'ยังไม่มีบัญชี? <span onclick="switchMode()">สมัครใช้งาน</span>'
+      : 'มีบัญชีแล้ว? <span onclick="switchMode()">เข้าสู่ระบบ</span>';
+  }
+
+  function submitForm() {
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const agree = document.getElementById("agree").checked;
+
+    if (username === "" || password === "") {
+      alert("กรุณากรอกข้อมูลให้ครบ");
+      return;
+    }
+
+    if (!isLogin) {
+      if (email === "") {
+        alert("กรุณากรอกอีเมล");
+        return;
+      }
+      if (password !== confirm) {
+        alert("รหัสผ่านไม่ตรงกัน");
+        return;
+      }
+      if (!agree) {
+        alert("กรุณายอมรับเงื่อนไข");
+        return;
+      }
+      alert("สมัครใช้งานสำเร็จ");
+    } else {
+      alert("เข้าสู่ระบบสำเร็จ");
+    }
+
+    // เด้งไปหน้าแรก
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
